@@ -1,39 +1,90 @@
 # OOFSponder ReadMe
 
+OOFSponder sets your Microsoft 365 Out of Office (OOF) messages from your working hours and saved messages.
+
 ![Image of primary UI](/ReadMeImages/PrimaryOOF.png)
 
 ## Getting Started
 
-👉 Try the new CDN-based, signed version here: [OOFSponder CDN Install](https://aka.ms/OOFSponderInstall) 👈
+Install the signed, CDN-based version from [OOFSponder CDN Install](https://aka.ms/OOFSponderInstall).
 
-> **Update:** The CDN-based release is now rolling out to production! Existing ClickOnce users are being automatically migrated to the new CDN-based install. The migration will show some approval/install prompts, but general functionality won't change and it will still continue to auto-update.
+OOFSponder uses a self-updating launcher instead of ClickOnce.
+Existing ClickOnce installations receive a migration prompt.
+Migration can require approval and installation prompts.
+The new installation continues to update automatically.
 
-> Note: Alpha and Insider are already migrated to the new CDN release. Production is now fully rolling out with automatic migration for all users on weekdays.
+1. Set your working hours for each day.
+2. Select **Off Work** for days you do not work.
+3. Compose your **Internal** and **External** OOF messages.
+4. Select **Save Settings**.
 
-Note that Windows may throw a warning the first time you install the older OOFSponder, but if you select _Keep_ and then _Run anyway_ it will install properly. Future upgrades will not show the same warning, nor will the CDN-based installer.
+If a day's start and end times match, OOFSponder does not schedule an OOF message for that day.
 
-Set the hours to when you work, if you don't work that day check Off Work.  
+You can compose a message in Outlook and paste it into OOFSponder to keep its formatting.
+**Save Settings** stores your settings locally and sends your OOF settings to Exchange Online immediately.
+OOFSponder checks your schedule every 10 minutes.
 
-_Hint: If you set the start time and end time to the same time for a day it won't set up the OOF message for that day._
+Closing the window leaves OOFSponder running in the background.
+Double-click its system tray icon to open the window again.
+To close the app completely, right-click its system tray icon and select **Exit**.
 
-Compose both your External and Internal OOF message.
+## New in 4.2 — Insider
+ 
+- **Theme selection (Preview):** Choose **Light**, **Dark**, or **System**.
+- **New OOF message editor (Preview):** Try the RoosterJS HTML editor for accessibility and theme support.
+- **Initial sync and recovery:** Improved behavior when the app first syncs and recovers.
 
-_Hint #1: Create the message in Outlook and copy it in to the window, OOFSponder will keep all your formatting._  
-_Hint #2: Hitting Save Settings will push your OOF message to Exchange Online immediately._
+Both preview features are optional.
+Theme selection is off by default.
 
-Click the Save Settings button to store all your settings locally. OOFSponder will wake up every 10 minutes and do the math to set your OOF message as appropriate.
+### Choose a theme
 
-If you close the window OOFSponder will continue running in the background. You can double click the icon in your system tray to open it back up.
+1. Open **File > Theme (Preview)**.
+2. Select **Enable theme selection (Preview)**.
+3. Select **Light**, **Dark**, or **System** from the same menu.
+4. Exit OOFSponder through its system tray menu.
+5. Start OOFSponder again.
+
+### Try the new OOF message editor
+
+1. Select **File > Enable new OOF message editor (Preview)**.
+2. Exit OOFSponder through its system tray menu.
+3. Start OOFSponder again.
+
+The new editor uses RoosterJS and Microsoft Edge WebView2. Moving to the new editor finishes up full theming and preps for the localization work coming in early CY27.
+
+To return to the old editor, clear **File > Enable new OOF message editor (Preview)**.
+Exit OOFSponder through its system tray menu.
+Start OOFSponder again.
 
 ## Alternate Messages
 
-If you're going to be out of the office unexpectedly, or maybe you're just taking an extra day (or it's a Company Holiday), you can select the _Alternate OOF_ radio button and set appropriate alternate messages. Update your working hours and/or Off Work days for the change, and click Save Settings. You're all set. On your next working day after setting _Alternate OOF_ OOFSponder will automatically revert back to your Primary OOF Messages after the start of your configured working hours.
+Use **Alternate OOF** for an unexpected absence, an extra day away, or a company holiday.
+
+1. Select **Alternate OOF**.
+2. Set your alternate Internal and External messages.
+3. Adjust your working hours or **Off Work** days for the absence.
+4. Select **Save Settings**.
+
+OOFSponder returns to your Primary OOF messages after working hours start on your next scheduled workday.
 
 ![Image of secondary UI](/ReadMeImages/AlternateOOF.png)
 
 ## Extended OOF
 
-If you are going on extended OOF (maybe you're finally taking that 2 week vacation you've been planning), select the _Alternate OOF_ radio button, set the alternate OOF messages accordingly, and then pick the day BEFORE you want your normal OOF schedule to resume. This functionality can also be used when you leave early since OOFSponder treats the time you click _Enable Extended OOF_ as the start time for the alternate message. If you're only leaving early for the current day, simply use the Alternate Messages process above. On the day after the one you selected on the calender, Extended OOF automatically reverts back to your Primary OOF Messages and configured schedule. Your OOF Message won't revert back the Primary until after the start of your configured working hours.
+Use Extended OOF for a longer absence, such as a vacation.
+
+1. Select **Alternate OOF**.
+2. Set your alternate Internal and External messages.
+3. Select the day **before** your normal OOF schedule must resume.
+4. Select **Enable Extended OOF**.
+
+Extended OOF starts when you select **Enable Extended OOF**.
+It can also cover an early departure.
+For an absence that ends today, use **Alternate Messages** instead.
+
+OOFSponder returns to your Primary OOF messages and normal schedule after the selected date.
+It waits until your configured working hours start before it restores your Primary OOF messages.
 
 ![Image of secondary UI Selecting Date](/ReadMeImages/ExtendedOOF-1.png)
 
@@ -41,37 +92,46 @@ If you are going on extended OOF (maybe you're finally taking that 2 week vacati
 
 ## Audience Scope
 
-The _Audience Scope_ dropdown controls who receives your external OOF message. There are three options:
+**Audience Scope** controls who receives your External OOF message.
 
-- **None** – No external OOF message is sent to anyone outside your organization. When this option is selected, the External Message editor is disabled.
-- **Contacts Only** – Only senders who are in your contacts list will receive the external OOF message.
-- **All** – All external senders will receive the external OOF message.
-
-_Hint: If you do not want to send an external OOF message at all, set the Audience Scope to **None**._
+- **None:** Do not send an External OOF message. This option disables the External Message editor.
+- **Contacts Only:** Send the External OOF message only to senders in your contacts.
+- **All:** Send the External OOF message to all external senders.
 
 ![Image of the Audience Scope Drop Down](/ReadMeImages/AudienceScopeDropDown.png)
 
 ## Managing Saved Messages
 
-Whenever you edit any of your OOF Messages, OOFSponder automatically saves a copy for posterity. By default, OOFSponder keeps up to 10 messages of each of the four message types (Primary External/Internal and Alternate External/Internal).
+OOFSponder automatically saves copies of your OOF messages when you edit them.
+By default, it keeps 10 copies of each message type:
 
-You can access your saved messages by going to "File...", then "Open Saved OOF Message...".
+- Primary External
+- Primary Internal
+- Alternate External
+- Alternate Internal
+
+Open **File > Open Saved OOF Message...** to use a saved message.
 
 ![Image of Selecting the Open Saved OOF Messages Menu Item](/ReadMeImages/OpenSavedOOFMessages.png)
 
-You can also configure how many saved copies OOFSponder keeps by going to "File...", then "Max Message History (x)..." ("x" shows the current number of messages being kept).  
-When you save a change to the Max History value, OOFSponder will immediately attempt to cleanup any older messages above the new value.  
-Valid values are from 1 to 99.  
+Open **File > Max Message History (x)...** to change the limit.
+The number in parentheses shows the current limit.
+Valid values range from 1 to 99.
+When you save a lower limit, OOFSponder immediately attempts to remove older copies above that limit.
 
 ![Image of Selecting the Max Message History Menu Item](/ReadMeImages/MaxMessageHistoryMenuItem.png)
 
 ![Image of the Max Message History Dialogue Box](/ReadMeImages/MaxMessagHistoryDialogue.png)
 
-## Report a Localization Bug
+## Report a Bug or Request a Feature
 
-Use the [localization bug template](.github/ISSUE_TEMPLATE/localization_bug.md) to report problems with translated text, regional formats, or layout.
+Use [GitHub Issues](https://github.com/EvanBasalik/OOFSponder/issues).
+For preview problems, include your app version, update ring, theme, and whether the new editor is enabled.
+
+Use the [localization bug template](.github/ISSUE_TEMPLATE/localization_bug.md) for problems with translated text, regional formats, or layout.
 The template applies the `bug` and `localization` labels.
 
 ## Legacy ClickOnce Installer
 
-If you still want the legacy ClickOnce installer, use [this old link](https://evanbasalik.github.io/OOFSponder/production/OOFScheduling.application).
+The [legacy ClickOnce installer](https://evanbasalik.github.io/OOFSponder/production/OOFScheduling.application) remains available for older installations.
+For a new installation, use [OOFSponder CDN Install](https://aka.ms/OOFSponderInstall).
