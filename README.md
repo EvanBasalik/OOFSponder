@@ -44,6 +44,13 @@ Theme selection is off by default.
 3. Select **Light**, **Dark**, or **System** from the same menu.
 4. Exit OOFSponder through its system tray menu.
 5. Start OOFSponder again.
+6. ### Light and Dark with the new editor
+
+Both images show the Rooster editor with sample messages.
+
+| Light | Dark |
+|---|---|
+| <img src="/ReadMeImages/Rooster-Light.png" alt="Rooster editor in Light theme" width="360"> | <img src="/ReadMeImages/Rooster-Dark.png" alt="Rooster editor in Dark theme" width="360"> |
 
 ### Try the new OOF message editor
 
